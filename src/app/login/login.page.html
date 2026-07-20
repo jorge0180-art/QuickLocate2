@@ -1,0 +1,69 @@
+<ion-content class="login">
+
+
+  <div class="logo">
+
+    <ion-icon name="location"></ion-icon>
+
+    <h1>
+      QuickLocate
+    </h1>
+
+    <p>
+      Tu ubicación, siempre contigo
+    </p>
+
+  </div>
+
+
+  <ion-card>
+
+    <ion-card-content>
+
+
+      <ion-input
+        label="Correo electrónico"
+        labelPlacement="floating"
+        type="email"
+        fill="outline"
+        [(ngModel)]="correo">
+      </ion-input>
+
+
+      <br>
+
+
+      <ion-input
+        label="Contraseña"
+        labelPlacement="floating"
+        type="password"
+        fill="outline"
+        [(ngModel)]="password">
+      </ion-input>
+
+
+      <ion-button
+        expand="block"
+        (click)="ingresar()">
+
+        Iniciar sesión
+
+      </ion-button>
+
+
+      <ion-text>
+
+        <p class="registro">
+          ¿No tienes cuenta?
+          Crear cuenta
+        </p>
+
+      </ion-text>
+
+
+    </ion-card-content>
+
+  </ion-card>
+
+
+</ion-content>

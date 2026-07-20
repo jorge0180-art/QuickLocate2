@@ -1,0 +1,85 @@
+<ion-header>
+
+<ion-toolbar color="primary">
+
+<ion-button
+slot="start"
+fill="clear"
+(click)="volver()">
+
+<ion-icon name="arrow-back-outline"></ion-icon>
+
+</ion-button>
+
+<ion-title>
+
+Favoritos
+
+</ion-title>
+
+</ion-toolbar>
+
+</ion-header>
+
+
+
+<ion-content class="ion-padding">
+
+<ion-card>
+
+<ion-card-header>
+
+<ion-card-title>
+
+Mis lugares favoritos
+
+</ion-card-title>
+
+</ion-card-header>
+
+<ion-card-content>
+
+<div *ngIf="favoritos.length==0">
+
+Aún no tienes lugares guardados.
+
+</div>
+
+<ion-card
+*ngFor="let lugar of favoritos; let i=index">
+
+<ion-card-content>
+
+<h2>{{lugar.nombre}}</h2>
+
+<p>
+
+Latitud: {{lugar.latitud}}
+
+</p>
+
+<p>
+
+Longitud: {{lugar.longitud}}
+
+</p>
+
+<ion-button
+
+color="danger"
+
+(click)="eliminar(i)">
+
+Eliminar
+
+</ion-button>
+
+</ion-card-content>
+
+</ion-card>
+
+</ion-card-content>
+
+</ion-card>
+
+</ion-content>

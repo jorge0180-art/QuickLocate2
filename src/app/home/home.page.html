@@ -1,20 +1,420 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header>
+  <ion-toolbar color="primary">
+
     <ion-title>
-      Blank
+      QuickLocate
     </ion-title>
+
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+
+<ion-content class="ion-padding">
+
+<!-- MENU USUARIO -->
+
+<ion-card>
+
+  <ion-card-header>
+
+    <ion-card-title>
+      Mi cuenta
+    </ion-card-title>
+
+  </ion-card-header>
+
+
+  <ion-card-content>
+
+
+    <ion-button
+ expand="block"
+ (click)="irPerfil()">
+
+ <ion-icon name="person-outline"></ion-icon>
+
+ Mi Perfil
+
+</ion-button>
+
+
+
+    <ion-button
+      expand="block"
+      color="warning"
+      (click)="irFavoritos()">
+
+      <ion-icon name="star-outline"></ion-icon>
+
+      Favoritos
+
+    </ion-button>
+
+
+  </ion-card-content>
+
+
+</ion-card>
+
+
+<!-- UBICACIÓN ACTUAL -->
+
+<ion-card>
+
+  <ion-card-header>
+
+    <ion-card-title>
+      📍 Mi ubicación actual
+    </ion-card-title>
+
+  </ion-card-header>
+
+
+  <ion-card-content>
+
+
+    <p>
+      {{ubicacion}}
+    </p>
+
+
+    <ion-button
+      expand="block"
+      (click)="obtenerUbicacion()">
+
+      <ion-icon name="location-outline"></ion-icon>
+
+      Obtener ubicación
+
+    </ion-button>
+
+
+  </ion-card-content>
+
+</ion-card>
+
+
+
+
+
+
+<!-- BUSCAR LUGAR -->
+
+<ion-card>
+
+
+<ion-card-header>
+
+<ion-card-title>
+🔎 Buscar un lugar
+</ion-card-title>
+
+</ion-card-header>
+
+
+
+<ion-card-content>
+
+
+<ion-input
+
+fill="outline"
+
+placeholder="Ejemplo: UAPA Santiago"
+
+[(ngModel)]="textoBusqueda">
+
+</ion-input>
+
+
+
+
+<ion-button
+
+expand="block"
+
+(click)="buscarUbicacion()">
+
+
+<ion-icon name="search-outline"></ion-icon>
+
+
+Buscar ubicación
+
+
+</ion-button>
+
+
+
+
+
+<p>
+
+{{resultadoBusqueda}}
+
+</p>
+
+
+
+
+
+<p *ngIf="latitud">
+
+
+<strong>
+Coordenadas:
+</strong>
+
+
+<br>
+
+
+Latitud:
+
+{{latitud}}
+
+
+<br>
+
+
+Longitud:
+
+{{longitud}}
+
+
+
+</p>
+
+
+
+</ion-card-content>
+
+
+</ion-card>
+
+
+
+
+
+
+
+<!-- INFORMACIÓN DE RUTA -->
+
+
+<ion-card *ngIf="distancia || tiempoRuta">
+
+
+<ion-card-header>
+
+
+<ion-card-title>
+
+🚗 Ruta más rápida
+
+</ion-card-title>
+
+
+</ion-card-header>
+
+
+
+
+<ion-card-content>
+
+
+
+<p>
+
+Origen:
+
+<br>
+
+Santiago de los Caballeros
+
+<br>
+
+Lat:
+19.4517
+
+<br>
+
+Lng:
+-70.6970
+
+</p>
+
+
+
+
+<p *ngIf="distancia">
+
+
+🚗 Distancia:
+
+<strong>
+
+{{distancia}}
+
+</strong>
+
+
+</p>
+
+
+
+
+
+<p *ngIf="tiempoRuta">
+
+
+⏱ Tiempo aproximado:
+
+
+<strong>
+
+{{tiempoRuta}}
+
+</strong>
+
+
+</p>
+
+
+
+</ion-card-content>
+
+
+</ion-card>
+
+
+
+
+
+
+
+
+<!-- COMPARTIR -->
+
+
+<ion-card>
+
+
+<ion-card-header>
+
+
+<ion-card-title>
+
+📤 Compartir ubicación
+
+</ion-card-title>
+
+
+</ion-card-header>
+
+
+
+<ion-card-content>
+
+
+<p>
+
+Envía el lugar encontrado, coordenadas y ruta.
+
+</p>
+
+
+
+<ion-button
+
+expand="block"
+
+color="success"
+
+(click)="compartirUbicacion()">
+
+
+<ion-icon name="share-social-outline"></ion-icon>
+
+
+Compartir ubicación
+
+
+</ion-button>
+
+
+
+</ion-card-content>
+
+
+</ion-card>
+
+
+<ion-button
+expand="block"
+color="warning"
+(click)="guardarFavorito()">
+
+<ion-icon name="star-outline"></ion-icon>
+
+Guardar en favoritos
+
+</ion-button>
+
+<ion-button
+expand="block"
+color="secondary"
+(click)="irNoticias()">
+
+Noticias
+
+</ion-button>
+
+
+
+
+<!-- MAPA -->
+
+
+<ion-card>
+
+
+<ion-card-header>
+
+
+<ion-card-title>
+
+🗺 Mapa de ubicación
+
+</ion-card-title>
+
+
+</ion-card-header>
+
+
+
+<ion-card-content>
+
+
+
+<div
+
+#mapa
+
+id="mapa">
+
+
+</div>
+
+
+
+</ion-card-content>
+
+
+
+</ion-card>
+
+
+
+
 </ion-content>

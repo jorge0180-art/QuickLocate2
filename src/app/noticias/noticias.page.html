@@ -1,0 +1,57 @@
+<ion-header>
+
+<ion-toolbar color="primary">
+
+<ion-title>
+
+Noticias
+
+</ion-title>
+
+</ion-toolbar>
+
+</ion-header>
+
+<ion-content class="ion-padding">
+
+<ion-button
+expand="block"
+(click)="volver()">
+
+Volver
+
+</ion-button>
+
+<div *ngIf="cargando">
+
+<h2>Cargando noticias...</h2>
+
+</div>
+
+<div *ngIf="error">
+
+<h2>No se pudieron cargar las noticias.</h2>
+
+</div>
+
+<ion-card *ngFor="let noticia of noticias">
+
+<ion-card-header>
+
+<ion-card-title>
+
+{{noticia.title}}
+
+</ion-card-title>
+
+</ion-card-header>
+
+<ion-card-content>
+
+{{noticia.body}}
+
+</ion-card-content>
+
+</ion-card>
+
+</ion-content>

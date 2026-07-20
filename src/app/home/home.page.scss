@@ -1,27 +1,11 @@
-#container {
-  text-align: center;
+#mapa {
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
+  width: 100%;
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
+  height: 400px;
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+  border-radius: 10px;
 
-  color: #8c8c8c;
+  overflow: hidden;
 
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
 }

@@ -1,0 +1,98 @@
+<ion-header>
+
+  <ion-toolbar color="primary">
+
+    <ion-title>
+
+      Crear cuenta
+
+    </ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+
+    <ion-card-header>
+
+      <ion-card-title>
+
+        Registro de usuario
+
+      </ion-card-title>
+
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-input
+        fill="outline"
+        label="Nombre completo"
+        [(ngModel)]="usuario.nombre">
+      </ion-input>
+
+      <br>
+
+      <ion-input
+        fill="outline"
+        type="email"
+        label="Correo electrónico"
+        [(ngModel)]="usuario.correo">
+      </ion-input>
+
+      <br>
+
+      <ion-input
+        fill="outline"
+        type="tel"
+        label="Teléfono"
+        [(ngModel)]="usuario.telefono">
+      </ion-input>
+
+      <br>
+
+      <ion-input
+        fill="outline"
+        type="password"
+        label="Contraseña"
+        [(ngModel)]="usuario.password">
+      </ion-input>
+
+      <br>
+
+      <ion-input
+        fill="outline"
+        type="password"
+        label="Confirmar contraseña"
+        [(ngModel)]="usuario.confirmar">
+      </ion-input>
+
+      <br>
+
+      <ion-button
+        expand="block"
+        (click)="registrarse()">
+
+        Registrarse
+
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="medium"
+        (click)="irLogin()">
+
+        Ya tengo una cuenta
+
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>
