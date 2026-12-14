@@ -48,6 +48,14 @@ npx cap open android
 
 Para compilar la app nativa, usa Android Studio con el SDK de Android configurado.
 
+## Captura
+
+![Pantalla de inicio de sesión de QuickLocate2 en la versión web](docs/capturas/acceso.png)
+
+## Seguridad y privacidad
+
+La cuenta se registra en el mismo navegador o dispositivo en el que se usará. QuickLocate2 comprueba la contraseña con PBKDF2 y una sal individual, y conserva los datos de la cuenta en el almacenamiento local. Usa datos y contraseñas ficticios en este proyecto académico. Las cuentas antiguas se actualizan al abrir la aplicación y es necesario volver a iniciar sesión.
+
 ## Autor
 
 Jorge Luis De Jesus De Jesus

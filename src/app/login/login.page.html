@@ -51,11 +51,15 @@
       </ion-button>
 
 
+      @if (mensaje) {
+        <p role="alert">{{ mensaje }}</p>
+      }
+
       <ion-text>
 
         <p class="registro">
           ¿No tienes cuenta?
-          Crear cuenta
+          <a routerLink="/registro">Crear cuenta</a>
         </p>
 
       </ion-text>

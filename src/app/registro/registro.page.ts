@@ -132,60 +132,27 @@ return;
 
 
 
-const existe =
+try {
+  const registrado = await this.usuarioService.registrarUsuario({
+    nombre: this.usuario.nombre,
+    correo: this.usuario.correo,
+    telefono: this.usuario.telefono,
+    password: this.usuario.password,
+  });
 
-await this.usuarioService.buscarUsuario(
+  if (!registrado) {
+    alert('Ese correo ya está registrado');
+    return;
+  }
 
-this.usuario.correo
-
-);
-
-
-
-if(existe){
-
-alert("Ese correo ya está registrado");
-
-return;
-
+  this.usuario.password = '';
+  this.usuario.confirmar = '';
+  alert('Usuario registrado correctamente');
+  await this.router.navigate(['/login']);
+} catch {
+  alert('No se pudo guardar la cuenta en este dispositivo');
 }
-
-
-
-await this.usuarioService.registrarUsuario({
-
-nombre:this.usuario.nombre,
-
-correo:this.usuario.correo,
-
-telefono:this.usuario.telefono,
-
-password:this.usuario.password
-
-});
-
-
-
-alert(
-
-"Usuario registrado correctamente"
-
-);
-
-
-
-this.router.navigate([
-
-'/login'
-
-]);
-
-
 }
-
-
-
-
 
 irLogin(){
 

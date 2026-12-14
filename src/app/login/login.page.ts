@@ -12,7 +12,7 @@ import {
   IonText
 } from '@ionic/angular/standalone';
 
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { UsuarioService } from '../services/usuario';
 
@@ -32,6 +32,7 @@ import { UsuarioService } from '../services/usuario';
     CommonModule,
 
     FormsModule,
+    RouterLink,
 
     IonContent,
 
@@ -75,97 +76,23 @@ export class LoginPage {
 
 
 
-  ingresar(){
-
-
-
-    if(
-
-      this.correo.trim()==='' ||
-
-      this.password.trim()===''
-
-    ){
-
-      this.mensaje =
-
-      "Debe completar todos los campos";
-
+  async ingresar() {
+    if (!this.correo.trim() || !this.password.trim()) {
+      this.mensaje = 'Debe completar todos los campos';
       return;
-
     }
 
-
-
-    const usuario = {
-
-
-      nombre:
-
-      this.correo.split('@')[0],
-
-
-      correo:
-
-      this.correo,
-
-
-      password:
-
-      this.password
-
-
-    };
-
-
-
-    this.usuarioService.guardarUsuario(
-
-      usuario
-
-    );
-
-
-
-    this.mensaje =
-
-    "Inicio de sesión correcto";
-
-
-
-    setTimeout(()=>{
-
-
-      this.router.navigate([
-
-        '/home'
-
-      ]);
-
-
-    },800);
-
-
-
+    try {
+      const autorizado = await this.usuarioService.iniciarSesion(this.correo, this.password);
+      if (!autorizado) {
+        this.mensaje = 'El correo o la contraseña no coinciden';
+        return;
+      }
+      this.password = '';
+      this.mensaje = '';
+      await this.router.navigate(['/home']);
+    } catch {
+      this.mensaje = 'No se pudo acceder al almacenamiento local';
+    }
   }
-
-
-
-
-
-
-  irRegistro(){
-
-
-    this.router.navigate([
-
-      '/registro'
-
-    ]);
-
-
-  }
-
-
-
 }

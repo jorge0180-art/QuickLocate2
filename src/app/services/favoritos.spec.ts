@@ -1,13 +1,14 @@
+import { Storage } from '@ionic/storage-angular';
 import { TestBed } from '@angular/core/testing';
 
-import { Favoritos } from './favoritos';
+import { FavoritosService } from './favoritos';
 
-describe('Favoritos', () => {
-  let service: Favoritos;
+describe('FavoritosService', () => {
+  let service: FavoritosService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Favoritos);
+    TestBed.configureTestingModule({ providers: [{ provide: Storage, useValue: {} }] });
+    service = TestBed.inject(FavoritosService);
   });
 
   it('should be created', () => {
