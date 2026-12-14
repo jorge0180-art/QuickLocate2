@@ -27,25 +27,30 @@ QuickLocate2 es una aplicación móvil desarrollada con Ionic, Angular y Capacit
 - Detección del estado de la red
 - Navegación entre pantallas
 
-## Instalación
+## Ejecutar en el navegador
+
+Usa Node.js 24 y ejecuta estos comandos desde la raíz del repositorio.
 
 ```bash
-npm install
-ionic serve
+npm ci
+npm start
 ```
+
+Abre http://localhost:4200.
 
 ## Compilación para Android
 
 ```bash
-ionic build
+npm run build
 npx cap sync android
 npx cap open android
 ```
 
+Para compilar la app nativa, usa Android Studio con el SDK de Android configurado.
+
 ## Autor
 
 Jorge Luis De Jesus De Jesus
-ID: 
 
 Universidad Abierta para Adultos (UAPA)
 
