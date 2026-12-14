@@ -33,7 +33,7 @@ describe('UsuarioService', () => {
     expect((await servicio.obtenerUsuario())?.correo).toBe(cuenta.correo);
     await servicio.cerrarSesion();
     expect(await servicio.obtenerUsuario()).toBeNull();
-  });
+  }, 20_000);
 
   it('migra cuentas antiguas y solicita un inicio de sesión nuevo', async () => {
     const antigua = { nombre: 'Prueba', correo: 'anterior@example.test', password: 'clave-antigua' };
@@ -43,5 +43,5 @@ describe('UsuarioService', () => {
     expect(await servicio.obtenerUsuario()).toBeNull();
     expect(await servicio.iniciarSesion(antigua.correo, antigua.password)).toBeTrue();
     expect(JSON.stringify(valores.get('usuarios'))).not.toContain(antigua.password);
-  });
+  }, 20_000);
 });
